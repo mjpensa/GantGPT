@@ -1,0 +1,149 @@
+/* 1. Base page styles */
+:root {
+  --bg: #f3f4f6;
+  --card: #ffffff;
+  --border: #e0e0e0;
+  --line: #f0f0f0;
+  --header-bg: #f9fafb;
+  --swimlane-bg: #E5E7EB;
+  --text: #333;
+  --title: #111;
+
+  --bar-blue: #008FFB;
+  --bar-ochre: #FEB019;
+  --bar-orange: #FF4560;
+  --bar-green: #00E396;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  margin: 0;
+  padding: 24px;
+}
+
+.page { max-width: 1400px; margin: 0 auto; }
+
+/* 2. Chart container card */
+#gantt-chart-container {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background-color: var(--card);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  overflow: hidden;
+}
+
+/* 3. Title */
+.gantt-title {
+  text-align: center;
+  font-size: 20px;
+  font-weight: 600;
+  padding: 16px;
+  border-bottom: 1px solid var(--border);
+  color: var(--title);
+}
+
+/* 4. Grid */
+.gantt-grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.5fr) var(--timeline-template, 1fr);
+  width: 100%;
+}
+
+/* headers */
+.gantt-header {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 12px 8px;
+  text-align: center;
+  background-color: var(--header-bg);
+  border-bottom: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+}
+.gantt-header-label { border-left: 0; }
+
+/* row labels */
+.gantt-row-label {
+  padding: 10px 12px;
+  font-size: 13px;
+  border-bottom: 1px solid #f0f0f0;
+}
+.gantt-row-label.swimlane {
+  font-weight: 600;
+  color: #000;
+  background-color: var(--swimlane-bg);
+}
+.gantt-row-label.task {
+  padding-left: 24px;
+  font-weight: 400;
+  color: var(--text);
+  border-bottom: 1px dotted var(--border);
+}
+
+/* bar area spanning N columns */
+.gantt-bar-area {
+  grid-column: 2 / -1;
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--timeline-template, 1fr);
+  border-left: 1px solid var(--border);
+  border-bottom: 1px dotted var(--border);
+}
+.gantt-bar-area.swimlane {
+  background-color: var(--swimlane-bg);
+  border-bottom: 1px solid #f0f0f0;
+}
+
+/* vertical grid lines */
+.gantt-bar-area span[data-col] {
+  border-right: 1px solid var(--line);
+}
+.gantt-bar-area span[data-col]:last-child { border-right: none; }
+
+/* the bar */
+.gantt-bar {
+  position: relative;
+  height: 20px;
+  margin: 6px 0;
+  border-radius: 4px;
+  color: white;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 0 4px;
+  z-index: 2;
+  overflow: hidden;
+  white-space: nowrap;
+  grid-row: 1;
+}
+.gantt-bar[data-color="blue"] { background-color: var(--bar-blue); }
+.gantt-bar[data-color="ochre"] { background-color: var(--bar-ochre); }
+.gantt-bar[data-color="orange"] { background-color: var(--bar-orange); }
+.gantt-bar[data-color="green"] { background-color: var(--bar-green); }
+
+/* export buttons */
+.export-container {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  padding: 20px 0;
+}
+.export-button {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #007bff;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 20px;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  transition: background-color 0.2s;
+}
+.export-button:hover { background-color: #0056b3; }
+.export-button.alt { background-color: #16a34a; }
+.export-button.alt:hover { background-color: #15803d; }

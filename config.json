@@ -1,0 +1,23 @@
+{
+  "title": "Gantt Chart for App",
+  "scale": { "mode": "index", "columns": 9, "headerLabels": ["W1","W2","W3","W4","W5","W6","W7","W8","W9"] },
+  "lanes": [
+    { "id": "planning", "label": "PLANNING" },
+    { "id": "design", "label": "DESIGN" },
+    { "id": "dev", "label": "DEVELOPMENT" },
+    { "id": "launch", "label": "LAUNCH" }
+  ],
+  "tasks": [
+    { "id":"assess","label":"Project Assessment","laneId":"planning","start":1,"end":3,"color":"blue" },
+    { "id":"feas","label":"Feasibility Check","laneId":"planning","start":2,"end":4,"color":"blue" },
+    { "id":"wire","label":"Wireframe","laneId":"design","start":3,"end":5,"color":"ochre" },
+    { "id":"mock","label":"Mock-up + Review","laneId":"design","start":4,"end":6,"color":"ochre" },
+    { "id":"stack","label":"Technical Stack Research","laneId":"dev","start":4,"end":7,"color":"orange" },
+    { "id":"pages","label":"Pages Development","laneId":"dev","start":5,"end":7,"color":"orange" },
+    { "id":"auth","label":"Login/Signup Feature","laneId":"dev","start":6,"end":9,"color":"orange" },
+    { "id":"combine","label":"Combining Pages & Login","laneId":"dev","start":4,"end":9,"color":"orange" },
+    { "id":"refine","label":"Review + Refine","laneId":"launch","start":7,"end":8,"color":"green" },
+    { "id":"pack","label":"Packaging Source File","laneId":"launch","start":7,"end":9,"color":"green" },
+    { "id":"launch","label":"Lauch App","laneId":"launch","start":8,"end":9,"color":"green" }
+  ]
+}

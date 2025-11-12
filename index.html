@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gantt Chart</title>
+
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="./styles.css" />
+
+    <!-- html2canvas for PNG export -->
+    <script 
+      src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" 
+      integrity="sha512-BNaRQnYJYiPSqHHDb58B0yaPfCu+cHio/BJLMBKSnQYjDRMvMMlPzgw6D/LIIXbaK3ddhiNRVbcC+WfcD+WjGg==" 
+      crossorigin="anonymous" 
+      referrerpolicy="no-referrer"
+      defer
+    ></script>
+
+    <!-- Optional: jsPDF for PDF export (can be removed if not needed) -->
+    <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script> -->
+  </head>
+  <body>
+    <div class="page">
+      <div id="gantt-chart-container"></div>
+
+      <div class="export-container">
+        <button id="export-png-btn" class="export-button">Export as PNG</button>
+        <!-- <button id="export-pdf-btn" class="export-button alt">Export as PDF</button> -->
+      </div>
+    </div>
+
+    <!-- No inline config; the app will fetch ./config.json when hosted (GitHub Pages) -->
+
+    <!-- App -->
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
